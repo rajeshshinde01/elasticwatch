@@ -1,0 +1,2 @@
+.rule-form{display:grid;grid-template-columns:1.2fr 1fr .6fr .7fr auto;gap:8px;margin-top:14px}.rule-list{display:grid;gap:7px;margin-top:12px}.rule-item{display:flex;justify-content:space-between;gap:10px;padding:9px;border:1px solid #dbe5ec;border-radius:7px;background:#fff}.rule-item small{color:#687e93}@media(max-width:700px){.rule-form{grid-template-columns:1fr}.rule-item{flex-direction:column}}
+.api-actions button.active{border-color:#1ce783!important;color:#06203a!important;background:#1ce783!important}

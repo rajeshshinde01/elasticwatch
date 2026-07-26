@@ -1,0 +1,23 @@
+replicaCount: 1
+
+image:
+  repository: elasticwatch
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 8000
+elasticsearch:
+  # Comma-separated direct node URLs. The Elasticsearch client handles selection and failover.
+  url: "https://elasticsearch.example.internal:9200"
+  index: "logs-*"
+  verifyCerts: true
+secrets:
+  existingSecret: elasticwatch-secrets
+persistence:
+  enabled: true
+  size: 1Gi
+  storageClass: ""
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {cpu: 500m, memory: 512Mi}

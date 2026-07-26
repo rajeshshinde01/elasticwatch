@@ -1,0 +1,15 @@
+/* Single dashboard style entrypoint. Component sheets are loaded in a deliberate cascade order. */
+@import url("/static/styles.css");
+@import url("/static/api.css");
+@import url("/static/layout-fix.css");
+@import url("/static/newrelic-inspired.css");
+@import url("/static/observability-shell.css");
+@import url("/static/content-redesign.css");
+@import url("/static/light-workspace.css");
+@import url("/static/trends-fix.css");
+@import url("/static/log-explorer.css");
+@import url("/static/summary-drilldown.css");
+@import url("/static/refresh-controls.css");
+@import url("/static/log-patterns.css");
+@import url("/static/chart-context.css");
+@import url("/static/navigation-fix.css");

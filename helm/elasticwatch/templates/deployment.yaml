@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    app: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}
+    spec:
+      containers:
+        - name: elasticwatch
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: ELASTICSEARCH_URLS
+              value: {{ .Values.elasticsearch.url | quote }}
+            - name: ELASTICSEARCH_INDEX
+              value: {{ .Values.elasticsearch.index | quote }}
+            - name: ELASTICSEARCH_VERIFY_CERTS
+              value: {{ .Values.elasticsearch.verifyCerts | quote }}
+          envFrom:
+            - secretRef:
+                name: {{ .Values.secrets.existingSecret | quote }}
+          volumeMounts:
+            - name: alert-rules
+              mountPath: /data
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 15
+          resources:
+{{ toYaml .Values.resources | nindent 12 }}
+      volumes:
+        - name: alert-rules
+{{- if .Values.persistence.enabled }}
+          persistentVolumeClaim:
+            claimName: {{ .Release.Name }}-alert-rules
+{{- else }}
+          emptyDir: {}
+{{- end }}
